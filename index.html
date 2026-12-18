@@ -785,5 +785,7 @@ document.getElementById('lf').addEventListener('submit',async(ev)=>{ev.preventDe
   document.getElementById('lg').hidden=true;document.getElementById('dash-root').hidden=false;window.__startApp(s.name,s.role);
   const all=()=>Object.keys(dash._draws).forEach((n)=>dash._run(n));all();let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(all,150);});
   document.getElementById('q3-out').addEventListener('click',()=>location.reload());
+  document.getElementById('code').value='';const eye=document.getElementById('q3-eye');
+  eye.hidden=true;eye.disabled=true;eye.addEventListener('click',(ev)=>{ev.stopImmediatePropagation();ev.preventDefault();},true);
  }catch(e){er.textContent=e.message==='no'||e.name==='OperationError'?'That code was not recognised. Check it and try again.':'Could not open the portal: '+e.message;btn.disabled=false;}});
 </script></body></html>
